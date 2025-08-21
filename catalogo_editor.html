@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Completo - Loja 39</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #4a90e2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .top-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .page-btn {
+            background: white;
+            color: #1e3c72;
+        }
+
+        .page-btn.active {
+            background: #ffd700;
+            color: #1e3c72;
+        }
+
+        .page-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .pdf-btn {
+            background: #ff4444;
+            color: white;
+        }
+
+        .pdf-btn:hover {
+            background: #cc3333;
+        }
+
+        .catalog-page {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 1600px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            min-height: 800px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #ffd700 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #1e3c72;
+            font-size: 12px;
+            text-align: center;
+            border: 3px solid #ffd700;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+<div class="date-info">
+  <span class="date" contenteditable="true" style="border-bottom:1px dashed #aaa; cursor:text;">
+    21/08/2025
+  </span>
+</div>
+        }
+
+        .validity {
+            font-size: 11px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .category-title {
+            color: #1e3c72;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            border-color: #ffd700;
+        }
+
+        .edit-hint {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            background: #4CAF50;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover .edit-hint {
+            opacity: 1;
+        }
+
+        .product-image {
+            width: 100px;
+            height: 100px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            border: 2px solid #e0e0e0;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-name {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1e3c72;
+            text-align: center;
+            margin-bottom: 10px;
+            line-height: 1.3;
+            height: 40px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .product-specs {
+            margin-bottom: 12px;
+            min-height: 60px;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            margin-bottom: 4px;
+            font-size: 11px;
+            color: #555;
+        }
+
+        .spec-icon {
+            width: 14px;
+            height: 14px;
+            background: #4a90e2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 8px;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .price-button {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #1e3c72;
+            border: none;
+            padding: 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(255,215,0,0.3);
+        }
+
+        .add-product-card {
+            background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%);
+            border: 2px dashed #4CAF50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-height: 250px;
+        }
+
+        .add-product-card:hover {
+            background: linear-gradient(135deg, #d4f4d4 0%, #e8f5e8 100%);
+            border-color: #45a049;
+            transform: translateY(-3px);
+        }
+
+        .add-icon {
+            font-size: 50px;
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        .add-text {
+            font-size: 14px;
+            font-weight: bold;
+            color: #4CAF50;
+            text-align: center;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 450px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            color: #1e3c72;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #333;
+            font-size: 13px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .image-upload-area {
+            width: 120px;
+            height: 120px;
+            background: #f8f9fa;
+            border: 2px dashed #ddd;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin: 0 auto 15px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .image-upload-area:hover {
+            border-color: #4CAF50;
+            background: #f0f8f0;
+        }
+
+        .image-upload-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .upload-text {
+            color: #666;
+            font-size: 11px;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .modal-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-save {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #45a049;
+        }
+
+        .btn-cancel {
+            background: #ddd;
+            color: #333;
+        }
+
+        .btn-cancel:hover {
+            background: #ccc;
+        }
+
+        .btn-delete {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #d32f2f;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 90%;
+                max-width: 250px;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                gap: 10px;
+            }
+            
+            .catalog-page {
+                padding: 15px;
+            }
+
+            .product-name {
+                font-size: 12px;
+                height: 35px;
+            }
+
+            .spec-item {
+                font-size: 10px;
+            }
+        }
+
+        @media print {
+            .top-controls {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                padding: 0 !important;
+            }
+            .catalog-page {
+                box-shadow: none !important;
+                margin: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Controles do Topo -->
+    <div class="top-controls">
+        <button class="control-btn page-btn active" data-page="speakers">🔊 Caixas de Som</button>
+        <button class="control-btn page-btn" data-page="smartwatches">⌚ Relógios</button>
+        <button class="control-btn page-btn" data-page="fones">🎧 Fones</button>
+        <button class="control-btn page-btn" data-page="tablets">📱 Tablets</button>
+        <button class="control-btn page-btn" data-page="cameras">🎥 Câmeras</button>
+        <button class="control-btn page-btn" data-page="microfones">🎤 Microfones</button>
+        <button class="control-btn page-btn" data-page="streaming">📺 TV Stick</button>
+        <button class="control-btn page-btn" data-page="baterias">🔋 Baterias</button>
+        <button class="control-btn page-btn" data-page="armazenamento">💻 Armazenamento</button>
+        <button class="control-btn page-btn" data-page="projetores">🖥️ Projetores</button>
+        <button class="control-btn page-btn" data-page="mobilidade">🚲 Mobilidade</button>
+        <button class="control-btn page-btn" data-page="aspiradores">🧹 Aspiradores</button>
+        <button class="control-btn page-btn" data-page="diversos">🛍️ Diversos</button>
+        <button class="control-btn pdf-btn" id="pdfBtn">📄 Salvar PDF</button>
+    </div>
+
+    <!-- Página do Catálogo -->
+    <div class="catalog-page" id="catalogPage">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo">LOJA<br>39</div>
+                <div class="title">ACESSÓRIOS LOJA 39</div>
+            </div>
+            <div class="date-info">
+                <div class="date" id="currentDate"></div>
+                <div class="validity">Preços válidos apenas nas datas do catálogo</div>
+            </div>
+        </div>
+
+        <div class="category-title" id="categoryTitle">🔊 CAIXAS DE SOM / SPEAKERS / ASSISTENTES</div>
+        
+        <div class="products-grid" id="productsGrid">
+            <!-- Produtos serão inseridos aqui -->
+        </div>
+    </div>
+
+    <!-- Modal de Edição -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">Editar Produto</div>
+            </div>
+            
+            <form id="productForm">
+                <div class="form-group">
+                    <label class="form-label">Foto do Produto:</label>
+                    <div class="image-upload-area" id="imageUpload">
+                        <div style="font-size: 30px;">📷</div>
+                        <div class="upload-text">Clique para escolher<br>ou arraste aqui</div>
+                    </div>
+                    <input type="file" id="imageInput" class="hidden" accept="image/*">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="productName">Nome do Produto:</label>
+                    <input type="text" id="productName" class="form-input" placeholder="Ex: iPhone 15 Pro Max">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="productPrice">Preço:</label>
+                    <input type="text" id="productPrice" class="form-input" placeholder="Ex: R$ 999,00">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="productSpec1">Especificação 1:</label>
+                    <input type="text" id="productSpec1" class="form-input" placeholder="Ex: Tela 6.7 polegadas">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="productSpec2">Especificação 2:</label>
+                    <input type="text" id="productSpec2" class="form-input" placeholder="Ex: 128GB de armazenamento">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="productSpec3">Especificação 3:</label>
+                    <input type="text" id="productSpec3" class="form-input" placeholder="Ex: Câmera 48MP">
+                </div>
+                
+                <div class="modal-buttons">
+                    <button type="button" class="modal-btn btn-cancel" id="cancelBtn">Cancelar</button>
+                    <button type="button" class="modal-btn btn-delete" id="deleteBtn">🗑️ Excluir</button>
+                    <button type="submit" class="modal-btn btn-save">✅ Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        // Dados completos dos produtos organizados por categoria
+        const catalogData = {
+            speakers: {
+                title: "🔊 CAIXAS DE SOM / SPEAKERS / ASSISTENTES",
+                products: [
+                    {
+                        id: 1,
+                        name: "Speaker Aquário Hype 250",
+                        price: "R$ 190,00",
+                        image: "🔊",
+                        specs: ["Som potente", "Design moderno", "Bluetooth 5.0"]
+                    },
+                    {
+                        id: 2,
+                        name: "JBL GO4 Azul",
+                        price: "R$ 230,00",
+                        image: "🔵",
+                        specs: ["Ultra portátil", "Resistente à água", "7h de bateria"]
+                    },
+                    {
+                        id: 3,
+                        name: "JBL GO4 Preto",
+                        price: "R$ 230,00",
+                        image: "⚫",
+                        specs: ["Ultra portátil", "Resistente à água", "7h de bateria"]
+                    },
+                    {
+                        id: 4,
+                        name: "JBL GO4 Vermelho",
+                        price: "R$ 230,00",
+                        image: "🔴",
+                        specs: ["Ultra portátil", "Resistente à água", "7h de bateria"]
+                    },
+                    {
+                        id: 5,
+                        name: "JBL Wind 3s",
+                        price: "R$ 235,00",
+                        image: "🎵",
+                        specs: ["Som JBL Pro", "Conectividade total", "Portátil"]
+                    },
+                    {
+                        id: 6,
+                        name: "JBL Wind 3",
+                        price: "R$ 240,00",
+                        image: "🔊",
+                        specs: ["Som JBL Pro", "Bluetooth avançado", "Design compacto"]
+                    },
+                    {
+                        id: 7,
+                        name: "Alexa Echo Pop Branco",
+                        price: "R$ 290,00",
+                        image: "⚪",
+                        specs: ["Alexa integrada", "Controle por voz", "Casa inteligente"]
+                    },
+                    {
+                        id: 8,
+                        name: "Alexa Echo Pop Roxo",
+                        price: "R$ 290,00",
+                        image: "🟣",
+                        specs: ["Alexa integrada", "Controle por voz", "Casa inteligente"]
+                    },
+                    {
+                        id: 9,
+                        name: "Alexa Echo Pop Preto",
+                        price: "R$ 290,00",
+                        image: "⚫",
+                        specs: ["Alexa integrada", "Controle por voz", "Casa inteligente"]
+                    },
+                    {
+                        id: 10,
+                        name: "Alexa 5ª Geração Azul",
+                        price: "R$ 350,00",
+                        image: "🔵",
+                        specs: ["Som premium 360°", "Hub Zigbee", "Controle temperatura"]
+                    }
+                ]
+            },
+            smartwatches: {
+                title: "⌚ RELÓGIOS / SMARTWATCH / PULSEIRAS",
+                products: [
+                    {
+                        id: 11,
+                        name: "Smartwatch Haylou Solar Lite Preto",
+                        price: "R$ 150,00",
+                        image: "⚫",
+                        specs: ["Carregamento solar", "30 dias bateria", "IP68 à prova d'água"]
+                    },
+                    {
+                        id: 12,
+                        name: "Smartwatch Haylou RS4 MAX",
+                        price: "R$ 195,00",
+                        image: "⌚",
+                        specs: ["Monitor cardíaco 24h", "12 dias bateria", "IP68 resistente"]
+                    },
+                    {
+                        id: 13,
+                        name: "Smartwatch Corinthians Roxo",
+                        price: "R$ 195,00",
+                        image: "🟣",
+                        specs: ["Edição Corinthians", "Notificações smart", "Múltiplos esportes"]
+                    },
+                    {
+                        id: 14,
+                        name: "Smartwatch Haylou RS5 Preto",
+                        price: "R$ 230,00",
+                        image: "⚫",
+                        specs: ["Tela AMOLED colorida", "Monitor sono avançado", "Bateria longa duração"]
+                    },
+                    {
+                        id: 15,
+                        name: "Smartwatch Redmi Watch 5 Active Prata",
+                        price: "R$ 210,00",
+                        image: "⚪",
+                        specs: ["120+ modos treino", "18 dias bateria", "SpO2 e frequência"]
+                    },
+                    {
+                        id: 16,
+                        name: "Smartwatch Redmi Watch 5 Lite Dourado",
+                        price: "R$ 250,00",
+                        image: "🟡",
+                        specs: ["GPS integrado", "110+ modos esportivos", "Resistente à água"]
+                    },
+                    {
+                        id: 17,
+                        name: "Pulseira Band 10 Prata",
+                        price: "R$ 295,00",
+                        image: "⚪",
+                        specs: ["Monitor cardíaco preciso", "16 dias bateria", "5ATM resistente"]
+                    },
+                    {
+                        id: 18,
+                        name: "Pulseira Band 10 Preto",
+                        price: "R$ 295,00",
+                        image: "⚫",
+                        specs: ["Monitor cardíaco preciso", "16 dias bateria", "5ATM resistente"]
+                    },
+                    {
+                        id: 19,
+                        name: "Pulseira Band 10 Rosa",
+                        price: "R$ 295,00",
+                        image: "🩷",
+                        specs: ["Monitor cardíaco preciso", "16 dias bateria", "5ATM resistente"]
+                    },
+                    {
+                        id: 20,
+                        name: "Smartwatch Redmi Watch 4 Preto",
+                        price: "R$ 490,00",
+                        image: "⚫",
+                        specs: ["Tela 1.97'' HD", "Chamadas Bluetooth", "Controle de música"]
+                    }
+                ]
+            },
+            fones: {
+                title: "🎧 FONES DE OUVIDO",
+                products: [
+                    {
+                        id: 21,
+                        name: "Fone de Ouvido Xiaomi Preto",
+                        price: "R$ 25,00",
+                        image: "⚫",
+                        specs: ["Som de qualidade", "Confortável", "Cabo resistente"]
+                    },
+                    {
+                        id: 22,
+                        name: "JBL Fone Tune110 Azul",
+                        price: "R$ 40,00",
+                        image: "🔵",
+                        specs: ["Som JBL Pure Bass", "Microfone integrado", "Design leve"]
+                    },
+                    {
+                        id: 23,
+                        name: "JBL Fone Tune110 Branco",
+                        price: "R$ 40,00",
+                        image: "⚪",
+                        specs: ["Som JBL Pure Bass", "Microfone integrado", "Design leve"]
+                    },
+                    {
+                        id: 24,
+                        name: "JBL Fone Tune110 Preto",
+                        price: "R$ 40,00",
+                        image: "⚫",
+                        specs: ["Som JBL Pure Bass", "Microfone integrado", "Design leve"]
+                    },
+                    {
+                        id: 25,
+                        name: "Fone de Ouvido Gamer Kaidi",
+                        price: "R$ 85,00",
+                        image: "🎮",
+                        specs: ["Som imersivo", "Microfone ajustável", "LED RGB"]
+                    },
+                    {
+                        id: 26,
+                        name: "Fone QCY Melobuds Neo Azul",
+                        price: "R$ 120,00",
+                        image: "🔵",
+                        specs: ["Bluetooth 5.0", "Cancelamento ruído", "24h bateria total"]
+                    },
+                    {
+                        id: 27,
+                        name: "Fone QCY Melobuds Neo Laranja",
+                        price: "R$ 120,00",
+                        image: "🟠",
+                        specs: ["Bluetooth 5.0", "Cancelamento ruído", "24h bateria total"]
+                    },
+                    {
+                        id: 28,
+                        name: "JBL Fone Tune 510BT Azul",
+                        price: "R$ 185,00",
+                        image: "🔵",
+                        specs: ["Bluetooth sem fio", "40h bateria", "Som JBL Pure Bass"]
+                    },
+                    {
+                        id: 29,
+                        name: "JBL Fone Tune 510BT Branco",
+                        price: "R$ 185,00",
+                        image: "⚪",
+                        specs: ["Bluetooth sem fio", "40h bateria", "Som JBL Pure Bass"]
+                    },
+                    {
+                        id: 30,
+                        name: "JBL Fone Tune 510BT Preto",
+                        price: "R$ 185,00",
+                        image: "⚫",
+                        specs: ["Bluetooth sem fio", "40h bateria", "Som JBL Pure Bass"]
+                    }
+                ]
+            },
+            tablets: {
+                title: "📱 TABLETS",
+                products: [
+                    {
+                        id: 31,
+                        name: "Tablet Blackview Tab 3 Kids 32GB 2RAM",
+                        price: "R$ 365,00",
+                        image: "👶",
+                        specs: ["Android 11", "Controle parental", "Capa protetora"]
+                    },
+                    {
+                        id: 32,
+                        name: "Tablet Multilaser Kid Pad 4G 64GB",
+                        price: "R$ 465,00",
+                        image: "🎨",
+                        specs: ["4G integrado", "Apps educativos", "Capa resistente"]
+                    },
+                    {
+                        id: 33,
+                        name: "Tablet Multilaser Frozen M7 4G 64GB",
+                        price: "R$ 465,00",
+                        image: "❄️",
+                        specs: ["Tema Frozen", "4G integrado", "Tela 7 polegadas"]
+                    },
+                    {
+                        id: 34,
+                        name: "Tablet Multilaser Mickey M7 4G 64GB",
+                        price: "R$ 465,00",
+                        image: "🐭",
+                        specs: ["Tema Mickey Mouse", "4G integrado", "Apps Disney"]
+                    },
+                    {
+                        id: 35,
+                        name: "Tablet Multilaser M7 4G 64GB 2RAM",
+                        price: "R$ 465,00",
+                        image: "📱",
+                        specs: ["Android 11", "4G integrado", "2GB RAM"]
+                    },
+                    {
+                        id: 36,
+                        name: "Tablet G-Tide Klap T1",
+                        price: "R$ 510,00",
+                        image: "📋",
+                        specs: ["Tela 10.1''", "Android 12", "4GB RAM"]
+                    },
+                    {
+                        id: 37,
+                        name: "Tablet Poco Pad 256GB 8RAM Azul",
+                        price: "R$ 1.690,00",
+                        image: "🔵",
+                        specs: ["8GB RAM", "256GB storage", "Tela 12.1'' 2.5K"]
+                    },
+                    {
+                        id: 38,
+                        name: "Tablet Poco Pad 256GB 8RAM Cinza",
+                        price: "R$ 1.690,00",
+                        image: "⚫",
+                        specs: ["8GB RAM", "256GB storage", "Tela 12.1'' 2.5K"]
+                    }
+                ]
+            },
+            cameras: {
+                title: "🎥 CÂMERAS / DRONES / FILMADORAS",
+                products: [
+                    {
+                        id: 39,
+                        name: "Câmera Xiaomi C400",
+                        price: "R$ 260,00",
+                        image: "📹",
+                        specs: ["Resolução 4K", "Visão noturna", "App Mi Home"]
+                    },
+                    {
+                        id: 40,
+                        name: "Câmera Xiaomi C300",
+                        price: "R$ 280,00",
+                        image: "📷",
+                        specs: ["Resolução 1080p", "Rotação 360°", "Detecção movimento"]
+                    },
+                    {
+                        id: 41,
+                        name: "Go Pro Hero 4K",
+                        price: "R$ 1.385,00",
+                        image: "📸",
+                        specs: ["Gravação 4K", "Resistente à água", "Estabilização"]
+                    },
+                    {
+                        id: 42,
+                        name: "Drone Dji Neo",
+                        price: "R$ 1.690,00",
+                        image: "🚁",
+                        specs: ["Câmera 4K", "Voo automático", "Controle gestos"]
+                    },
+                    {
+                        id: 43,
+                        name: "Go Pro Hero 12",
+                        price: "R$ 2.200,00",
+                        image: "📹",
+                        specs: ["Gravação 5.3K", "HDR10", "Bateria Enduro"]
+                    },
+                    {
+                        id: 44,
+                        name: "Go Pro Hero Max 360",
+                        price: "R$ 2.490,00",
+                        image: "🌐",
+                        specs: ["Gravação 360°", "6K spherical", "Áudio imersivo"]
+                    },
+                    {
+                        id: 45,
+                        name: "Go Pro Hero 13",
+                        price: "R$ 2.530,00",
+                        image: "📸",
+                        specs: ["Sensor melhorado", "Gravação 5.3K", "GPS integrado"]
+                    },
+                    {
+                        id: 46,
+                        name: "Drone DJI Fly Neo combo",
+                        price: "R$ 2.580,00",
+                        image: "✈️",
+                        specs: ["Kit completo", "Voo inteligente", "Câmera 4K"]
+                    }
+                ]
+            },
+            microfones: {
+                title: "🎤 MICROFONES",
+                products: [
+                    {
+                        id: 47,
+                        name: "Microfone Lapela M6",
+                        price: "R$ 160,00",
+                        image: "🎙️",
+                        specs: ["Sem fio", "Lapela clip", "Bateria longa"]
+                    },
+                    {
+                        id: 48,
+                        name: "Microfone Lapela Hollyland Lark M2",
+                        price: "R$ 780,00",
+                        image: "🎤",
+                        specs: ["Qualidade profissional", "Cancelamento ruído", "Duplo canal"]
+                    },
+                    {
+                        id: 49,
+                        name: "Microfone Lapela Hollyland Lark M2S",
+                        price: "R$ 920,00",
+                        image: "🎙️",
+                        specs: ["Versão superior", "Baixa latência", "Alcance 300m"]
+                    }
+                ]
+            },
+            streaming: {
+                title: "📺 TV STICK / CHROMECAST / DESBLOQUEADORES",
+                products: [
+                    {
+                        id: 50,
+                        name: "Desbloqueador In Xplus",
+                        price: "R$ 305,00",
+                        image: "📡",
+                        specs: ["Desbloqueio total", "Fácil instalação", "Compatível"]
+                    },
+                    {
+                        id: 51,
+                        name: "Fire Tv Stick 4k Amazon",
+                        price: "R$ 330,00",
+                        image: "🔥",
+                        specs: ["Streaming 4K HDR", "Alexa Voice Remote", "Apps populares"]
+                    },
+                    {
+                        id: 52,
+                        name: "Chromecast Tv Streamer 4K",
+                        price: "R$ 1.070,00",
+                        image: "📺",
+                        specs: ["Resolução 4K Ultra HD", "Wi-Fi 6", "Controle remoto"]
+                    }
+                ]
+            },
+            baterias: {
+                title: "🔋 BATERIAS / CARREGADORES / POWERBANKS",
+                products: [
+                    {
+                        id: 53,
+                        name: "Powerbank Xiaomi 20.000 mAh",
+                        price: "R$ 120,00",
+                        image: "🔋",
+                        specs: ["20.000mAh capacidade", "Carregamento rápido 18W", "2 portas USB + Type-C"]
+                    },
+                    {
+                        id: 54,
+                        name: "Powerbank Xiaomi 20.000 mAh caixa branca",
+                        price: "R$ 160,00",
+                        image: "📦",
+                        specs: ["Embalagem original", "Proteção múltipla", "Carregamento rápido"]
+                    },
+                    {
+                        id: 55,
+                        name: "Carregador 3 em 1 MagCharger",
+                        price: "R$ 295,00",
+                        image: "🔌",
+                        specs: ["Carrega 3 dispositivos", "Wireless charging", "Base magnética"]
+                    }
+                ]
+            },
+            armazenamento: {
+                title: "💻 ARMAZENAMENTO (HD, SSD, PEN DRIVE, MICROSD)",
+                products: [
+                    {
+                        id: 56,
+                        name: "Pen Drive 16GB",
+                        price: "R$ 18,90",
+                        image: "💾",
+                        specs: ["USB 2.0", "Portátil", "Plug and play"]
+                    },
+                    {
+                        id: 57,
+                        name: "Pen Drive 32GB",
+                        price: "R$ 19,65",
+                        image: "💾",
+                        specs: ["USB 2.0", "Maior capacidade", "Design compacto"]
+                    },
+                    {
+                        id: 58,
+                        name: "Micro SD 16GB",
+                        price: "R$ 24,15",
+                        image: "🗂️",
+                        specs: ["Classe 10", "Para smartphones", "Adaptador incluso"]
+                    },
+                    {
+                        id: 59,
+                        name: "Pen Drive 64GB",
+                        price: "R$ 24,50",
+                        image: "💾",
+                        specs: ["USB 3.0", "Velocidade alta", "64GB espaço"]
+                    },
+                    {
+                        id: 60,
+                        name: "Micro SD 32GB",
+                        price: "R$ 25,00",
+                        image: "🗂️",
+                        specs: ["Classe 10", "32GB capacidade", "Compatível câmeras"]
+                    },
+                    {
+                        id: 61,
+                        name: "Micro SD 64GB",
+                        price: "R$ 32,50",
+                        image: "🗂️",
+                        specs: ["Classe 10", "64GB espaço", "Velocidade otimizada"]
+                    },
+                    {
+                        id: 62,
+                        name: "Pen Drive 128GB",
+                        price: "R$ 41,40",
+                        image: "💾",
+                        specs: ["USB 3.0", "128GB capacidade", "Transfer rápido"]
+                    },
+                    {
+                        id: 63,
+                        name: "Micro SD 128GB",
+                        price: "R$ 53,80",
+                        image: "🗂️",
+                        specs: ["Classe 10", "128GB espaço", "Para 4K vídeo"]
+                    },
+                    {
+                        id: 64,
+                        name: "Micro SD EXTREME Pro 128GB",
+                        price: "R$ 130,00",
+                        image: "⚡",
+                        specs: ["Ultra velocidade", "A2 performance", "Para profissionais"]
+                    },
+                    {
+                        id: 65,
+                        name: "SSD Kingston 240GB",
+                        price: "R$ 190,00",
+                        image: "💽",
+                        specs: ["SATA III", "240GB SSD", "Velocidade alta"]
+                    }
+                ]
+            },
+            projetores: {
+                title: "🖥️ PROJETORES / ESTABILIZADORES",
+                products: [
+                    {
+                        id: 66,
+                        name: "Projetor Xiaomi Wanbo Dali 1",
+                        price: "R$ 670,00",
+                        image: "📽️",
+                        specs: ["1080p nativo", "550 lumens", "Android TV"]
+                    },
+                    {
+                        id: 67,
+                        name: "Estabilizador Hoheb Isteady Pro4",
+                        price: "R$ 680,00",
+                        image: "🎬",
+                        specs: ["3-axis gimbal", "Para action cam", "Controle preciso"]
+                    },
+                    {
+                        id: 68,
+                        name: "Estabilizador DJI Osmo Mobile 6 (Gimbal)",
+                        price: "R$ 1.050,00",
+                        image: "📱",
+                        specs: ["Para smartphones", "Dobráve compacto", "ActiveTrack 5.0"]
+                    }
+                ]
+            },
+            mobilidade: {
+                title: "🚲 MOBILIDADE",
+                products: [
+                    {
+                        id: 69,
+                        name: "Patinete Movi",
+                        price: "R$ 2.000,00",
+                        image: "🛴",
+                        specs: ["Elétrico", "Bateria longa duração", "Velocidade 25km/h"]
+                    }
+                ]
+            },
+            aspiradores: {
+                title: "🧹 ASPIRADORES / ROBÔS DE LIMPEZA",
+                products: [
+                    {
+                        id: 70,
+                        name: "Aspirador da Xiaomi Robot E5 Branco",
+                        price: "R$ 595,00",
+                        image: "⚪",
+                        specs: ["Mapeamento inteligente", "App Mi Home", "Sucção poderosa"]
+                    },
+                    {
+                        id: 71,
+                        name: "Aspirador da Xion Robot Limpa Vidros",
+                        price: "R$ 780,00",
+                        image: "🪟",
+                        specs: ["Para vidros", "Sucção forte", "Controle remoto"]
+                    },
+                    {
+                        id: 72,
+                        name: "Aspirador da Xiaomi Robot Vacuum S20 Plus Preto",
+                        price: "R$ 2.510,00",
+                        image: "⚫",
+                        specs: ["Auto-esvaziamento", "Mapeamento LiDAR", "App inteligente"]
+                    }
+                ]
+            },
+            diversos: {
+                title: "🛍️ DIVERSOS",
+                products: [
+                    {
+                        id: 73,
+                        name: "Espelho LED maquiagem",
+                        price: "R$ 90,00",
+                        image: "🪞",
+                        specs: ["LED ajustável", "Rotação 360°", "USB recarregável"]
+                    },
+                    {
+                        id: 74,
+                        name: "Rádio Comunicador Talkabout T110",
+                        price: "R$ 210,00",
+                        image: "📻",
+                        specs: ["Alcance 16km", "22 canais", "Bateria longa"]
+                    },
+                    {
+                        id: 75,
+                        name: "Hubble Baby Monitor",
+                        price: "R$ 220,00",
+                        image: "👶",
+                        specs: ["Visão noturna", "App móvel", "Áudio bidirecional"]
+                    },
+                    {
+                        id: 76,
+                        name: "Gravador Sony PX240",
+                        price: "R$ 310,00",
+                        image: "🎙️",
+                        specs: ["Gravação digital", "4GB interno", "USB direto"]
+                    },
+                    {
+                        id: 77,
+                        name: "Rádio Comunicador Talkabout T270",
+                        price: "R$ 380,00",
+                        image: "📻",
+                        specs: ["Alcance 35km", "Lanterna LED", "22 canais"]
+                    },
+                    {
+                        id: 78,
+                        name: "Gravador Sony PX470",
+                        price: "R$ 395,00",
+                        image: "🎤",
+                        specs: ["Gravação stereo", "4GB interno", "Redução ruído"]
+                    },
+                    {
+                        id: 79,
+                        name: "Máquina de cortar películas",
+                        price: "R$ 2.500,00",
+                        image: "✂️",
+                        specs: ["Corte preciso", "Para profissionais", "Diversos tamanhos"]
+                    }
+                ]
+            }
+        };
+
+        let currentPage = 'speakers';
+        let editingProduct = null;
+        let nextId = 80;
+
+        // Elementos DOM
+        const productsGrid = document.getElementById('productsGrid');
+        const editModal = document.getElementById('editModal');
+        const categoryTitle = document.getElementById('categoryTitle');
+        const imageUpload = document.getElementById('imageUpload');
+        const imageInput = document.getElementById('imageInput');
+
+        // Inicializar
+        updateDate();
+        renderProducts();
+
+        // Event Listeners
+        document.querySelectorAll('.page-btn').forEach(btn => {
+            btn.addEventListener('click', changePage);
+        });
+
+        document.getElementById('pdfBtn').addEventListener('click', generatePDF);
+        document.getElementById('cancelBtn').addEventListener('click', closeModal);
+        document.getElementById('deleteBtn').addEventListener('click', deleteProduct);
+        document.getElementById('productForm').addEventListener('submit', saveProduct);
+        
+        imageUpload.addEventListener('click', () => imageInput.click());
+        imageInput.addEventListener('change', handleImageUpload);
+
+        // Fechar modal clicando fora
+        editModal.addEventListener('click', (e) => {
+            if (e.target === editModal) closeModal();
+        });
+
+        // Função para trocar de página
+        function changePage(e) {
+            document.querySelectorAll('.page-btn').forEach(btn => btn.classList.remove('active'));
+            e.target.classList.add('active');
+            currentPage = e.target.dataset.page;
+            renderProducts();
+        }
+
+        // Renderizar produtos
+        function renderProducts() {
+            const category = catalogData[currentPage];
+            categoryTitle.textContent = category.title;
+            productsGrid.innerHTML = '';
+
+            // Adicionar produtos existentes
+            category.products.forEach(product => {
+                const productCard = createProductCard(product);
+                productsGrid.appendChild(productCard);
+            });
+
+            // Adicionar card "Adicionar produto"
+            const addCard = document.createElement('div');
+            addCard.className = 'product-card add-product-card';
+            addCard.innerHTML = `
+                <div class="add-icon">+</div>
+                <div class="add-text">Adicionar<br>Produto</div>
+            `;
+            addCard.addEventListener('click', () => openAddModal());
+            productsGrid.appendChild(addCard);
+        }
+
+        // Criar card do produto
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            
+            const imageContent = product.imageUrl ? 
+                `<img src="${product.imageUrl}" alt="${product.name}">` : 
+                product.image;
+
+            card.innerHTML = `
+                <div class="edit-hint">👆 Clique para editar</div>
+                <div class="product-image">${imageContent}</div>
+                <div class="product-name">${product.name}</div>
+                <div class="product-specs">
+                    ${product.specs.map(spec => `
+                        <div class="spec-item">
+                            <div class="spec-icon">✓</div>
+                            <span>${spec}</span>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="price-button">${product.price}</div>
+            `;
+            
+            card.addEventListener('click', () => openEditModal(product));
+            return card;
+        }
+
+        // Abrir modal para editar
+        function openEditModal(product) {
+            editingProduct = product;
+            document.getElementById('modalTitle').textContent = 'Editar Produto';
+            document.getElementById('deleteBtn').style.display = 'inline-block';
+            
+            fillForm(product);
+            editModal.style.display = 'flex';
+        }
+
+        // Abrir modal para adicionar
+        function openAddModal() {
+            editingProduct = null;
+            document.getElementById('modalTitle').textContent = 'Adicionar Produto';
+            document.getElementById('deleteBtn').style.display = 'none';
+            
+            clearForm();
+            editModal.style.display = 'flex';
+        }
+
+        // Preencher formulário
+        function fillForm(product) {
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productSpec1').value = product.specs[0] || '';
+            document.getElementById('productSpec2').value = product.specs[1] || '';
+            document.getElementById('productSpec3').value = product.specs[2] || '';
+            
+            if (product.imageUrl) {
+                imageUpload.innerHTML = `<img src="${product.imageUrl}" alt="Produto">`;
+            } else {
+                imageUpload.innerHTML = `<div style="font-size: 30px;">${product.image}</div><div class="upload-text">Clique para trocar</div>`;
+            }
+        }
+
+        // Limpar formulário
+        function clearForm() {
+            document.getElementById('productForm').reset();
+            imageUpload.innerHTML = '<div style="font-size: 30px;">📷</div><div class="upload-text">Clique para escolher<br>ou arraste aqui</div>';
+        }
+
+        // Salvar produto
+        function saveProduct(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('productName').value;
+            const price = document.getElementById('productPrice').value;
+            const specs = [
+                document.getElementById('productSpec1').value,
+                document.getElementById('productSpec2').value,
+                document.getElementById('productSpec3').value
+            ].filter(spec => spec.trim());
+
+            if (!name || !price) {
+                alert('Nome e preço são obrigatórios!');
+                return;
+            }
+
+            if (editingProduct) {
+                // Editar produto existente
+                editingProduct.name = name;
+                editingProduct.price = price;
+                editingProduct.specs = specs;
+            } else {
+                // Adicionar novo produto
+                const newProduct = {
+                    id: nextId++,
+                    name: name,
+                    price: price,
+                    specs: specs,
+                    image: '📱'
+                };
+                
+                // Adicionar imagem se foi carregada
+                const uploadedImage = imageUpload.querySelector('img');
+                if (uploadedImage) {
+                    newProduct.imageUrl = uploadedImage.src;
+                }
+                
+                catalogData[currentPage].products.push(newProduct);
+            }
+
+            closeModal();
+            renderProducts();
+            alert('Produto salvo com sucesso!');
+        }
+
+        // Excluir produto
+        function deleteProduct() {
+            if (editingProduct && confirm('Tem certeza que deseja excluir este produto?')) {
+                const products = catalogData[currentPage].products;
+                const index = products.findIndex(p => p.id === editingProduct.id);
+                if (index > -1) {
+                    products.splice(index, 1);
+                }
+                closeModal();
+                renderProducts();
+                alert('Produto excluído com sucesso!');
+            }
+        }
+
+        // Fechar modal
+        function closeModal() {
+            editModal.style.display = 'none';
+            editingProduct = null;
+        }
+
+        // Upload de imagem
+        function handleImageUpload(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imageUpload.innerHTML = `<img src="${e.target.result}" alt="Produto">`;
+                    
+                    if (editingProduct) {
+                        editingProduct.imageUrl = e.target.result;
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Gerar PDF
+        function generatePDF() {
+            const { jsPDF } = window.jsPdf;
+            
+            // Ocultar controles temporariamente
+            document.querySelector('.top-controls').style.display = 'none';
+            
+            html2canvas(document.getElementById('catalogPage'), {
+                scale: 2,
+                useCORS: true,
+                allowTaint: true
+            }).then(canvas => {
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                const imgData = canvas.toDataURL('image/png');
+                
+                const pdfWidth = pdf.internal.pageSize.getWidth();
+                const pdfHeight = pdf.internal.pageSize.getHeight();
+                const imgWidth = canvas.width;
+                const imgHeight = canvas.height;
+                const ratio = Math.min(pdfWidth / imgWidth, pdfHeight / imgHeight);
+                
+                const imgX = (pdfWidth - imgWidth * ratio) / 2;
+                const imgY = 5;
+                
+                pdf.addImage(imgData, 'PNG', imgX, imgY, imgWidth * ratio, imgHeight * ratio);
+                
+                const fileName = `catalogo-${currentPage}-${new Date().toLocaleDateString('pt-BR').replace(/\//g, '-')}.pdf`;
+                pdf.save(fileName);
+                
+                // Restaurar controles
+                document.querySelector('.top-controls').style.display = 'flex';
+                
+                alert('PDF salvo com sucesso!');
+            });
+        }
+
+        // Atualizar data
+        function updateDate() {
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('pt-BR');
+            document.getElementById('currentDate').textContent = dateStr;
+        }
+
+        // Arrastar e soltar imagem
+        imageUpload.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            imageUpload.style.borderColor = '#4CAF50';
+        });
+
+        imageUpload.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            imageUpload.style.borderColor = '#ddd';
+        });
+
+        imageUpload.addEventListener('drop', (e) => {
+            e.preventDefault();
+            imageUpload.style.borderColor = '#ddd';
+            
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imageUpload.innerHTML = `<img src="${e.target.result}" alt="Produto">`;
+                    
+                    if (editingProduct) {
+                        editingProduct.imageUrl = e.target.result;
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        console.log('🚀 Catálogo Completo da Loja 39 carregado com sucesso!');
+        console.log(`📊 Total de produtos: ${Object.values(catalogData).reduce((total, cat) => total + cat.products.length, 0)}`);
+    </script>
+</body>
+</html>
